@@ -17,13 +17,16 @@ resource "azurerm_linux_web_app" "webappapi" {
     site_config {
         always_on = true
         application_stack {
-            docker_registry_url = "https://index.docker.io"
-            docker_image_name = "nginx:latest"
+            docker_image_name        = "pokeapi:latest"
+            docker_registry_url      = "https://acrpokequeuedoriandev.azurecr.io"
+            docker_registry_username = "acrpokequeuedoriandev"
+            docker_registry_password = var.docker_registry_password
         }
     }
 
     app_settings = {
         WEBSITES_PORT = "80"
+        DOCKER_ENABLE_CI = "true"
     }
 
     tags = var.tags

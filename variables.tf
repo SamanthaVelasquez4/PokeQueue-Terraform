@@ -38,3 +38,8 @@ variable "admin_sql_password"{
     type = string
     description = "Password for sql admin"
 }
+
+variable "docker_registry_password"{
+    type = string
+    description = "Password for docker container"
+}
